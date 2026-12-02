@@ -69,7 +69,7 @@ cat(sprintf("\nVerificación: días región = %d, días sucursal = %d, proporcio
 p3 <- ggplot(dias_region, aes(x = reorder(region, -n), y = n)) +
   geom_col(fill = AZUL, color = "white") +
   labs(title = "Días registrados por región", x = "Región", y = "Días registrados") +
-  scale_y_continuous(limits = c(0, 200))
+  scale_y_continuous(limits = c(0, 200)) +
   theme_minimal()
 guardar(p3, "barras_dias_region")
 # ---------------------------------------------------------------------------
@@ -82,7 +82,7 @@ guardar(p3, "barras_dias_region")
 p4 <- ggplot(dias_suc, aes(y = reorder(sucursal, -n), x = n)) +
   geom_col(fill = AZUL, color = "white") +
   labs(title = "Días registrados por sucursal", x = "Días registrados", y = NULL) +
-  scale_x_continuous(limits = c(0, 60))
+  scale_x_continuous(limits = c(0, 60)) +
   theme_minimal()
 guardar(p4, "barras_dias_sucursal")
 # ---------------------------------------------------------------------------
