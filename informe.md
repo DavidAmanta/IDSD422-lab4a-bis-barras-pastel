@@ -1,6 +1,6 @@
 # Informe — Barras y pastel: reporte para gerencia (Práctica 4a-bis)
 
-**Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence · **Fecha:** ___/___/2026
+**Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence · **Fecha:** 08/12/2026
 
 ## Resumen ejecutivo
 

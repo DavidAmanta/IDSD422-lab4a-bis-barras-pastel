@@ -30,12 +30,18 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 # TODO 1: carga data/ventas_diarias.csv en `ventas`
 #         Pista: read.csv("data/ventas_diarias.csv")
 # ---------------------------------------------------------------------------
+ventas <- read.csv("data/ventas_diarias.csv")
 
 # ---------------------------------------------------------------------------
 # TODO 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
 #         Pista: count(region) |> mutate(prop = n / sum(n))
 #         Verifica que las absolutas suman 280 y las relativas 1.0.
 # ---------------------------------------------------------------------------
+dias_region <- ventas |> count(region)
+dias_suc <- ventas |> count(sucursal)
+
+print(dias_region |> mutate(prop = n / sum(n)))
+print(dias_suc)
 
 # ---------------------------------------------------------------------------
 # TODO 3: barras de días por región
@@ -44,7 +50,11 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 #         - escala desde cero: scale_y_continuous(limits = c(0, 200))
 #         - guardar con guardar(p, "barras_dias_region")
 # ---------------------------------------------------------------------------
-
+ggplot(dias_region, aes(x = reorder(region, -n), y = n)) +
+  geom_col(fill = AZUL, color = "white") +
+  labs(title = "Días registrados por región", x = "Región", y = "Días registrados") +
+  scale_y_continuous(limits = c(0, 200))
+  theme_minimal()
 # ---------------------------------------------------------------------------
 # TODO 4: barras de días por sucursal
 #         - horizontales: aes(x = n, y = reorder(sucursal, n)) + geom_col()
@@ -52,7 +62,11 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 #         - scale_x_continuous(limits = c(0, 60))
 #         - guardar "barras_dias_sucursal"
 # ---------------------------------------------------------------------------
-
+ggplot(dias_suc, aes(y = reorder(sucursal, -n), x = n)) +
+  geom_col(fill = AZUL, color = "white") +
+  labs(title = "Días registrados por sucursal", x = "Días registrados", y = NULL) +
+  scale_x_continuous(limits = c(0, 60))
+  theme_minimal()
 # ---------------------------------------------------------------------------
 # TODO 5: volumen por región y por sucursal
 #         Pista: group_by(region) |> summarise(ventas = sum(ventas))
@@ -76,7 +90,13 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 #         - guardar "pastel_dias_region"
 #         - En el informe: ¿aporta algo frente a las barras?
 # ---------------------------------------------------------------------------
-
+dias_region_pie <- dias_region |> mutate(prop = n / sum(n))
+ggplot(dias_region_pie, aes(x = "", y = prop, fill = region)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar("y", start = 0) +
+  labs(title = "Proporción de días por región") +
+  scale_fill_manual(values = c(Costa = AZUL, Sierra = ORO)) +
+  theme_void() +
 # ---------------------------------------------------------------------------
 # TODO 8: pastel de sucursal (5 categorías)
 #         - mismo esquema, con la participación por volumen
