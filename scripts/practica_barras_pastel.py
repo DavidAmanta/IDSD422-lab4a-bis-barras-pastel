@@ -131,7 +131,7 @@ def main():
     ax.set_title("Volumen de ventas por región")
     ax.set_xlabel("Región")
     ax.set_ylabel("Ventas (USD)")
-    ax.set_ylim(0, vol_region.max() * 1.15)  # empieza en cero, con margen
+    ax.set_ylim(0, vol_region.max() * 1.15) 
     ax.yaxis.set_major_formatter(FuncFormatter(miles))
     ax.tick_params(axis="x", rotation=0)
     guardar(fig, "barras_volumen_region")
