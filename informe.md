@@ -1,6 +1,8 @@
 # Informe — Barras y pastel: reporte para gerencia (Práctica 4a-bis)
 
-**Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence · **Fecha:** 08/12/2026
+**Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence (David Amanta) · **Fecha:** 08/12/2026
+
+**Repositorio**: https://github.com/DavidAmanta/IDSD422-lab4a-bis-barras-pastel.git
 
 ## Resumen ejecutivo
 
